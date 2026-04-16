@@ -10,3 +10,4 @@ node_modules
 ./claude
 *.tsbuildinfo
 .vercel
+.DS_Store
