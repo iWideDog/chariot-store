@@ -25,6 +25,10 @@ export async function loader(args: Route.LoaderArgs) {
  * needed to render the page. If it's unavailable, the whole page should 400 or 500 error.
  */
 async function loadCriticalData({context, params, request}: Route.LoaderArgs) {
+  
+  // TODO: DELETE DURING FINAL VERSION
+  throw redirect('/collections/all');
+
   const {handle} = params;
   const {storefront} = context;
   const paginationVariables = getPaginationVariables(request, {
