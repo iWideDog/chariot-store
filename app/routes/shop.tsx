@@ -54,7 +54,7 @@ export default function Collection() {
     <div className="collection">
       <PaginatedResourceSection<CollectionItemFragment>
         connection={products}
-        resourcesClassName="grid grid-cols-[repeat(auto-fit,minmax(var(--grid-item-width),1fr))] gap-x-4 gap-y-6 mt-20 mb-2"
+        resourcesClassName="m-4 grid grid-cols-[repeat(auto-fit,minmax(var(--grid-item-width),1fr))] gap-x-4 gap-y-6 mt-20 mb-2"
       >
         {({node: product, index}) => (
           <ProductItem

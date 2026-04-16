@@ -10,7 +10,7 @@ export function ProductImage({
     return <div className="product-image" />;
   }
   return (
-    <div className="size-full bg-red-500/50">
+    <div className="size-full">
       <Image
         className='h-full w-full object-cover'
         alt={image.altText || 'Product Image'}

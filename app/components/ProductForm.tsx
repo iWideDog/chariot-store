@@ -19,7 +19,8 @@ export function ProductForm({
   const {open} = useAside();
   return (
     <div className="product-form">
-      {productOptions.map((option) => {
+      {/* TODO: Add back options */}
+      {/* {productOptions.map((option) => {
         // If there is only a single value in the option values, don't display the option
         if (option.optionValues.length === 1) return null;
 
@@ -100,8 +101,9 @@ export function ProductForm({
             <br />
           </div>
         );
-      })}
+      })} */}
       <AddToCartButton
+        className="type-h6-sans border border-white text-white px-7 py-4 cursor-pointer hover:bg-white/30 disabled:opacity-50"
         disabled={!selectedVariant || !selectedVariant.availableForSale}
         onClick={() => {
           open('cart');

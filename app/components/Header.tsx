@@ -1,10 +1,6 @@
 import {Suspense} from 'react';
 import {Await, NavLink, useAsyncValue} from 'react-router';
-import {
-  type CartViewPayload,
-  useAnalytics,
-  useOptimisticCart,
-} from '@shopify/hydrogen';
+import {useOptimisticCart} from '@shopify/hydrogen';
 import type {HeaderQuery, CartApiQueryFragment} from 'storefrontapi.generated';
 import {useAside} from '~/components/Aside';
 
@@ -136,24 +132,24 @@ function HeaderMenuMobileToggle() {
   );
 }
 
-function CartBadge({count}: {count: number}) {
-  const {open} = useAside();
-  const {publish, shop, cart, prevCart} = useAnalytics();
+function CartBadge({count, checkoutUrl}: {count: number; checkoutUrl?: string}) {
+  // const {open} = useAside();
+  // const {publish, shop, cart, prevCart} = useAnalytics();
 
   return (
     <a
-      href="/cart"
+      href={checkoutUrl ?? '/cart'}
       className="header-nav-item"
-      onClick={(e) => {
-        e.preventDefault();
-        open('cart');
-        publish('cart_viewed', {
-          cart,
-          prevCart,
-          shop,
-          url: window.location.href || '',
-        } as CartViewPayload);
-      }}
+      // onClick={(e) => {
+      //   e.preventDefault();
+      //   open('cart');
+      //   publish('cart_viewed', {
+      //     cart,
+      //     prevCart,
+      //     shop,
+      //     url: window.location.href || '',
+      //   } as CartViewPayload);
+      // }}
     >
       CART [{count}]
     </a>
@@ -173,7 +169,7 @@ function CartToggle({cart}: Pick<HeaderProps, 'cart'>) {
 function CartBanner() {
   const originalCart = useAsyncValue() as CartApiQueryFragment | null;
   const cart = useOptimisticCart(originalCart);
-  return <CartBadge count={cart?.totalQuantity ?? 0} />;
+  return <CartBadge count={cart?.totalQuantity ?? 0} checkoutUrl={cart?.checkoutUrl} />;
 }
 
 const FALLBACK_HEADER_MENU = {

@@ -98,28 +98,38 @@ export default function Product() {
   const {title, descriptionHtml} = product;
 
   return (
-    <div className="h-screen w-full grid grid-cols-[1fr_1fr] gap-x-8">
-      <div className="product-main">
-        <h1>{title}</h1>
-        <ProductPrice
-          price={selectedVariant?.price}
-          compareAtPrice={selectedVariant?.compareAtPrice}
-        />
-        <br />
-        {/* <ProductForm
-          productOptions={productOptions}
-          selectedVariant={selectedVariant}
-        /> */}
-        <br />
-        <br />
-        <p>
-          <strong>Description</strong>
-        </p>
-        <br />
-        <div dangerouslySetInnerHTML={{__html: descriptionHtml}} />
-        <br />
+    <>
+      <div className="bg-chariot-black min-h-screen w-full grid grid-cols-2">
+        {/* Left: Product Info */}
+        <div className="flex flex-col px-12 pt-20 text-white">
+          <div className="flex flex-col gap-0 max-w-sm">
+            <span className="type-h3-serif m-0">
+              {/* TOOD: Change hardcode */}
+              <span className="italic">Jireh </span>
+              <span>{title}</span>
+            </span>
+            <div className="type-h5-sans">
+              <ProductPrice
+                price={selectedVariant?.price}
+                compareAtPrice={selectedVariant?.compareAtPrice}
+              />
+            </div>
+          </div>
+          <div className="mt-10">
+            <ProductForm
+              productOptions={productOptions}
+              selectedVariant={selectedVariant}
+            />
+          </div>
+          <div
+            className="type-h6-sans mt-16 max-w-140"
+            dangerouslySetInnerHTML={{__html: descriptionHtml}}
+          />
+        </div>
+
+        {/* Right: Product Image */}
+        <ProductImage image={selectedVariant?.image} />
       </div>
-      <ProductImage image={selectedVariant?.image} />
       <Analytics.ProductView
         data={{
           products: [
@@ -135,7 +145,7 @@ export default function Product() {
           ],
         }}
       />
-    </div>
+    </>
   );
 }
 
