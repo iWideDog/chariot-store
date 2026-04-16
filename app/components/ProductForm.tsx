@@ -27,7 +27,7 @@ export function ProductForm({
         return (
           <div className="product-options" key={option.name}>
             <h5>{option.name}</h5>
-            <div className="product-options-grid">
+            <div className="flex flex-wrap gap-3">
               {option.optionValues.map((value) => {
                 const {
                   name,
@@ -47,7 +47,7 @@ export function ProductForm({
                   // as an anchor tag
                   return (
                     <Link
-                      className="product-options-item"
+                      className="py-1 px-2 bg-transparent text-base [font-family:inherit]"
                       key={option.name + name}
                       prefetch="intent"
                       preventScrollReset
@@ -72,8 +72,8 @@ export function ProductForm({
                   return (
                     <button
                       type="button"
-                      className={`product-options-item${
-                        exists && !selected ? ' link' : ''
+                      className={`py-1 px-2 bg-transparent text-base [font-family:inherit]${
+                        exists && !selected ? ' hover:underline cursor-pointer' : ''
                       }`}
                       key={option.name + name}
                       style={{
@@ -141,12 +141,12 @@ function ProductOptionSwatch({
   return (
     <div
       aria-label={name}
-      className="product-option-label-swatch"
+      className="w-5 h-5 my-1"
       style={{
         backgroundColor: color || 'transparent',
       }}
     >
-      {!!image && <img src={image} alt={name} />}
+      {!!image && <img src={image} alt={name} className="w-full" />}
     </div>
   );
 }

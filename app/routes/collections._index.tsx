@@ -54,7 +54,7 @@ export default function Collections() {
       <h1>Collections</h1>
       <PaginatedResourceSection<CollectionFragment>
         connection={collections}
-        resourcesClassName="collections-grid"
+        resourcesClassName="grid gap-6 grid-cols-[repeat(auto-fit,minmax(var(--grid-item-width),1fr))] mb-8"
       >
         {({node: collection, index}) => (
           <CollectionItem
@@ -77,7 +77,7 @@ function CollectionItem({
 }) {
   return (
     <Link
-      className="collection-item"
+      className="block"
       key={collection.id}
       to={`/collections/${collection.handle}`}
       prefetch="intent"
@@ -89,6 +89,7 @@ function CollectionItem({
           data={collection.image}
           loading={index < 3 ? 'eager' : undefined}
           sizes="(min-width: 45em) 400px, 100vw"
+          className="h-auto"
         />
       )}
       <h5>{collection.title}</h5>

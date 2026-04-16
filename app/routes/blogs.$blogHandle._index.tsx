@@ -67,7 +67,7 @@ export default function Blog() {
   return (
     <div className="blog">
       <h1>{blog.title}</h1>
-      <div className="blog-grid">
+      <div className="grid gap-6 grid-cols-[repeat(auto-fit,minmax(var(--grid-item-width),1fr))] mb-8">
         <PaginatedResourceSection<ArticleItemFragment> connection={articles}>
           {({node: article, index}) => (
             <ArticleItem
@@ -98,13 +98,14 @@ function ArticleItem({
     <div className="blog-article" key={article.id}>
       <Link to={`/blogs/${article.blog.handle}/${article.handle}`}>
         {article.image && (
-          <div className="blog-article-image">
+          <div className="aspect-[3/2] block">
             <Image
               alt={article.image.altText || article.title}
               aspectRatio="3/2"
               data={article.image}
               loading={loading}
               sizes="(min-width: 768px) 50vw, 100vw"
+              className="h-full"
             />
           </div>
         )}

@@ -3,9 +3,9 @@ import {
   type ReactNode,
   useContext,
   useEffect,
+  useId,
   useState,
 } from 'react';
-import {useId} from 'react';
 
 type AsideType = 'search' | 'cart' | 'mobile' | 'closed';
 type AsideContextValue = {
@@ -36,9 +36,9 @@ export function Aside({
   const {type: activeType, close} = useAside();
   const expanded = type === activeType;
   const id = useId();
+
   useEffect(() => {
     const abortController = new AbortController();
-
     if (expanded) {
       document.addEventListener(
         'keydown',
@@ -53,22 +53,46 @@ export function Aside({
     return () => abortController.abort();
   }, [close, expanded]);
 
+  useEffect(() => {
+    document.documentElement.style.overflow = expanded ? 'hidden' : '';
+    return () => {
+      document.documentElement.style.overflow = '';
+    };
+  }, [expanded]);
+
   return (
     <div
       aria-modal
-      className={`overlay ${expanded ? 'expanded' : ''}`}
+      className={`fixed inset-0 z-10 bg-black/20 transition-opacity duration-[400ms] ${
+        expanded
+          ? 'opacity-100 pointer-events-auto visible'
+          : 'opacity-0 pointer-events-none invisible'
+      }`}
       role="dialog"
       aria-labelledby={id}
     >
-      <button className="close-outside" onClick={close} />
-      <aside>
-        <header>
-          <h3 id={id}>{heading}</h3>
-          <button className="close reset" onClick={close} aria-label="Close">
+      <button
+        className="absolute inset-y-0 left-0 bg-transparent border-0 text-transparent cursor-pointer w-[calc(100%-var(--aside-width))]"
+        onClick={close}
+      />
+      <aside
+        className={`bg-white shadow-[0_0_50px_rgba(0,0,0,0.3)] h-screen w-[min(var(--aside-width),100vw)] fixed right-[calc(-1*var(--aside-width))] top-0 transition-transform duration-200 ease-in-out [&_p]:mb-1 [&_p:last-child]:mb-0 [&_li]:mb-0.5${
+          expanded ? ' -translate-x-[var(--aside-width)]' : ''
+        }`}
+      >
+        <header className="flex items-center border-b border-black h-16 justify-between px-5">
+          <h3 id={id} className="m-0">
+            {heading}
+          </h3>
+          <button
+            className="border-0 bg-inherit text-[inherit] h-6 leading-6 font-bold opacity-80 no-underline transition-all duration-200 w-5 hover:opacity-100 hover:underline cursor-pointer"
+            onClick={close}
+            aria-label="Close"
+          >
             &times;
           </button>
         </header>
-        <main>{children}</main>
+        <main className="m-4">{children}</main>
       </aside>
     </div>
   );

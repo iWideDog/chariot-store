@@ -45,7 +45,11 @@ export function CartMain({layout, cart: originalCart}: CartMainProps) {
   const withDiscount =
     cart &&
     Boolean(cart?.discountCodes?.filter((code) => code.applicable)?.length);
-  const className = `cart-main ${withDiscount ? 'with-discount' : ''}`;
+  const className = `h-full ${
+    withDiscount
+      ? 'max-h-[calc(100vh-var(--cart-aside-summary-height-with-discount))]'
+      : 'max-h-[calc(100vh-var(--cart-aside-summary-height))]'
+  } overflow-y-auto w-auto`;
   const cartHasItems = cart?.totalQuantity ? cart.totalQuantity > 0 : false;
   const childrenMap = getLineItemChildrenMap(cart?.lines?.nodes ?? []);
 

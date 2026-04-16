@@ -76,7 +76,7 @@ export default function Article() {
   }).format(new Date(article.publishedAt));
 
   return (
-    <div className="article">
+    <div>
       <h1>
         {title}
         <div>
@@ -85,10 +85,10 @@ export default function Article() {
         </div>
       </h1>
 
-      {image && <Image data={image} sizes="90vw" loading="eager" />}
+      {image && <Image data={image} sizes="90vw" loading="eager" className="h-auto w-full" />}
       <div
         dangerouslySetInnerHTML={{__html: contentHtml}}
-        className="article"
+        className="[&_img]:h-auto [&_img]:w-full"
       />
     </div>
   );

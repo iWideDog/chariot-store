@@ -11,7 +11,9 @@ type CartSummaryProps = {
 
 export function CartSummary({cart, layout}: CartSummaryProps) {
   const className =
-    layout === 'page' ? 'cart-summary-page' : 'cart-summary-aside';
+    layout === 'page'
+      ? 'relative'
+      : 'bg-white border-t border-black bottom-0 pt-3 absolute w-[calc(var(--aside-width)-2.5rem)]';
   const summaryId = useId();
   const discountsHeadingId = useId();
   const discountCodeInputId = useId();
@@ -21,7 +23,7 @@ export function CartSummary({cart, layout}: CartSummaryProps) {
   return (
     <div aria-labelledby={summaryId} className={className}>
       <h4 id={summaryId}>Totals</h4>
-      <dl role="group" className="cart-subtotal">
+      <dl role="group" className="flex items-center">
         <dt>Subtotal</dt>
         <dd>
           {cart?.cost?.subtotalAmount?.amount ? (
@@ -81,7 +83,7 @@ function CartDiscounts({
           <dt id={discountsHeadingId}>Discounts</dt>
           <UpdateDiscountForm>
             <div
-              className="cart-discount"
+              className="flex items-center mt-1"
               role="group"
               aria-labelledby={discountsHeadingId}
             >
@@ -198,7 +200,7 @@ function CartGiftCard({
         <dl>
           <dt id={giftCardHeadingId}>Applied Gift Card(s)</dt>
           {giftCardCodes.map((giftCard) => (
-            <dd key={giftCard.id} className="cart-discount">
+            <dd key={giftCard.id} className="flex items-center mt-1">
               <RemoveGiftCardForm
                 giftCardId={giftCard.id}
                 lastCharacters={giftCard.lastCharacters}

@@ -13,6 +13,9 @@ interface HeaderProps {
 
 type Viewport = 'desktop' | 'mobile';
 
+const NAV_ITEM_CLASS =
+  'font-martian text-base font-medium tracking-[-0.125em] uppercase text-chariot-cream no-underline cursor-pointer transition-opacity duration-150 ease hover:opacity-65 [&.active]:font-bold';
+
 export function Header({
   header,
   isLoggedIn,
@@ -21,11 +24,11 @@ export function Header({
 }: HeaderProps) {
   const {shop, menu} = header;
   return (
-    <header className="header">
+    <header className="flex items-center bg-transparent fixed top-0 left-0 right-0 z-50 py-5 px-9">
       {/* Desktop nav */}
-      <nav className="header-nav-desktop" role="navigation">
+      <nav className="hidden items-center gap-9 min-[45em]:flex" role="navigation">
         {/* HOME is always first */}
-        <NavLink prefetch="intent" to="/" end className="header-nav-item">
+        <NavLink prefetch="intent" to="/" end className={NAV_ITEM_CLASS}>
           HOME
         </NavLink>
         <HeaderMenuDesktop
@@ -36,7 +39,7 @@ export function Header({
       </nav>
 
       {/* Right side: cart */}
-      <div className="header-ctas">
+      <div className="flex items-center gap-4 ml-auto [&>*]:min-w-fit">
         <HeaderMenuMobileToggle />
         <CartToggle cart={cart} />
       </div>
@@ -68,7 +71,7 @@ function HeaderMenuDesktop({
             key={item.id}
             to={url}
             prefetch="intent"
-            className="header-nav-item"
+            className={NAV_ITEM_CLASS}
           >
             {item.title.toUpperCase()}
           </NavLink>
@@ -91,7 +94,7 @@ export function HeaderMenu({
 }) {
   const {close} = useAside();
   return (
-    <nav className={`header-menu-${viewport}`} role="navigation">
+    <nav className="flex flex-col gap-4" role="navigation">
       <NavLink end onClick={close} prefetch="intent" to="/">
         HOME
       </NavLink>
@@ -105,7 +108,7 @@ export function HeaderMenu({
             : item.url;
         return (
           <NavLink
-            className="header-menu-item"
+            className="cursor-pointer"
             end
             key={item.id}
             onClick={close}
@@ -124,10 +127,10 @@ function HeaderMenuMobileToggle() {
   const {open} = useAside();
   return (
     <button
-      className="header-menu-mobile-toggle reset"
+      className="border-0 bg-inherit text-[inherit] min-[48em]:hidden [&>*]:m-0"
       onClick={() => open('mobile')}
     >
-      <span className="header-nav-item">☰</span>
+      <span className={NAV_ITEM_CLASS}>☰</span>
     </button>
   );
 }
@@ -139,7 +142,7 @@ function CartBadge({count, checkoutUrl}: {count: number; checkoutUrl?: string}) 
   return (
     <a
       href={checkoutUrl ?? '/cart'}
-      className="header-nav-item"
+      className={NAV_ITEM_CLASS}
       // onClick={(e) => {
       //   e.preventDefault();
       //   open('cart');

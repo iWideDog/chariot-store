@@ -88,8 +88,8 @@ function SearchResultsPredictiveArticles({
   if (!articles.length) return null;
 
   return (
-    <div className="predictive-search-result" key="articles">
-      <h5>Articles</h5>
+    <div className="mb-8" key="articles">
+      <h5 className="uppercase">Articles</h5>
       <ul>
         {articles.map((article) => {
           const articleUrl = urlWithTrackingParams({
@@ -99,8 +99,8 @@ function SearchResultsPredictiveArticles({
           });
 
           return (
-            <li className="predictive-search-result-item" key={article.id}>
-              <Link onClick={closeSearch} to={articleUrl}>
+            <li className="mb-2" key={article.id}>
+              <Link onClick={closeSearch} to={articleUrl} className="flex items-center">
                 {article.image?.url && (
                   <Image
                     alt={article.image.altText ?? ''}
@@ -129,8 +129,8 @@ function SearchResultsPredictiveCollections({
   if (!collections.length) return null;
 
   return (
-    <div className="predictive-search-result" key="collections">
-      <h5>Collections</h5>
+    <div className="mb-8" key="collections">
+      <h5 className="uppercase">Collections</h5>
       <ul>
         {collections.map((collection) => {
           const collectionUrl = urlWithTrackingParams({
@@ -140,8 +140,8 @@ function SearchResultsPredictiveCollections({
           });
 
           return (
-            <li className="predictive-search-result-item" key={collection.id}>
-              <Link onClick={closeSearch} to={collectionUrl}>
+            <li className="mb-2" key={collection.id}>
+              <Link onClick={closeSearch} to={collectionUrl} className="flex items-center">
                 {collection.image?.url && (
                   <Image
                     alt={collection.image.altText ?? ''}
@@ -170,8 +170,8 @@ function SearchResultsPredictivePages({
   if (!pages.length) return null;
 
   return (
-    <div className="predictive-search-result" key="pages">
-      <h5>Pages</h5>
+    <div className="mb-8" key="pages">
+      <h5 className="uppercase">Pages</h5>
       <ul>
         {pages.map((page) => {
           const pageUrl = urlWithTrackingParams({
@@ -181,8 +181,8 @@ function SearchResultsPredictivePages({
           });
 
           return (
-            <li className="predictive-search-result-item" key={page.id}>
-              <Link onClick={closeSearch} to={pageUrl}>
+            <li className="mb-2" key={page.id}>
+              <Link onClick={closeSearch} to={pageUrl} className="flex items-center">
                 <div>
                   <span>{page.title}</span>
                 </div>
@@ -203,8 +203,8 @@ function SearchResultsPredictiveProducts({
   if (!products.length) return null;
 
   return (
-    <div className="predictive-search-result" key="products">
-      <h5>Products</h5>
+    <div className="mb-8" key="products">
+      <h5 className="uppercase">Products</h5>
       <ul>
         {products.map((product) => {
           const productUrl = urlWithTrackingParams({
@@ -216,8 +216,8 @@ function SearchResultsPredictiveProducts({
           const price = product?.selectedOrFirstAvailableVariant?.price;
           const image = product?.selectedOrFirstAvailableVariant?.image;
           return (
-            <li className="predictive-search-result-item" key={product.id}>
-              <Link to={productUrl} onClick={closeSearch}>
+            <li className="mb-2" key={product.id}>
+              <Link to={productUrl} onClick={closeSearch} className="flex items-center">
                 {image && (
                   <Image
                     alt={image.altText ?? ''}

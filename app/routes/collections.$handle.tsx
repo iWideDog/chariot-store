@@ -75,7 +75,7 @@ export default function Collection() {
   return (
     <div className="collection">
       <h1>{collection.title}</h1>
-      <p className="collection-description">{collection.description}</p>
+      <p className="mb-4 max-w-[95%] min-[45em]:max-w-[37.5rem]">{collection.description}</p>
       <PaginatedResourceSection<ProductItemFragment>
         connection={collection.products}
         resourcesClassName="products-grid"
