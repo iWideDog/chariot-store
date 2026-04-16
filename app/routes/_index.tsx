@@ -1,127 +1,115 @@
-import {Await, useLoaderData, Link} from 'react-router';
+import {useLoaderData} from 'react-router';
 import type {Route} from './+types/_index';
-import {Suspense} from 'react';
-import {Image} from '@shopify/hydrogen';
-import type {
-  FeaturedCollectionFragment,
-  RecommendedProductsQuery,
-} from 'storefrontapi.generated';
-import {ProductItem} from '~/components/ProductItem';
-import {MockShopNotice} from '~/components/MockShopNotice';
+import type {CollectionFragment as FeaturedCollectionFragment} from 'storefrontapi.generated';
+import {Marquee} from '~/components/ui/marquee';
+import heroImage from '~/assets/hero.png';
 
-export const meta: Route.MetaFunction = () => {
-  return [{title: 'Hydrogen | Home'}];
-};
+/** Marquee duration in seconds for one full cycle. Lower = faster. */
+const MARQUEE_SPEED = 35;
+
+export const meta: Route.MetaFunction = () => [{title: 'Chariot Archive'}];
 
 export async function loader(args: Route.LoaderArgs) {
-  // Start fetching non-critical data without blocking time to first byte
-  const deferredData = loadDeferredData(args);
-
-  // Await the critical data required to render initial state of the page
-  const criticalData = await loadCriticalData(args);
-
-  return {...deferredData, ...criticalData};
+  return loadCriticalData(args);
 }
-
-/**
- * Load data necessary for rendering content above the fold. This is the critical data
- * needed to render the page. If it's unavailable, the whole page should 400 or 500 error.
- */
 async function loadCriticalData({context}: Route.LoaderArgs) {
   const [{collections}] = await Promise.all([
     context.storefront.query(FEATURED_COLLECTION_QUERY),
-    // Add other queries here, so that they are loaded in parallel
   ]);
-
-  return {
-    isShopLinked: Boolean(context.env.PUBLIC_STORE_DOMAIN),
-    featuredCollection: collections.nodes[0],
-  };
-}
-
-/**
- * Load data for rendering content below the fold. This data is deferred and will be
- * fetched after the initial page load. If it's unavailable, the page should still 200.
- * Make sure to not throw any errors here, as it will cause the page to 500.
- */
-function loadDeferredData({context}: Route.LoaderArgs) {
-  const recommendedProducts = context.storefront
-    .query(RECOMMENDED_PRODUCTS_QUERY)
-    .catch((error: Error) => {
-      // Log query errors, but don't throw them so the page can still render
-      console.error(error);
-      return null;
-    });
-
-  return {
-    recommendedProducts,
-  };
+  return {featuredCollection: collections.nodes[0]};
 }
 
 export default function Homepage() {
-  const data = useLoaderData<typeof loader>();
+  const {featuredCollection} = useLoaderData<typeof loader>();
+  return <Hero collection={featuredCollection} />;
+}
+
+const Hero = ({collection}: {collection: FeaturedCollectionFragment}) => {
+  // const heroSrc = collection?.image?.url ?? heroImage;
+  const heroAlt =
+    collection?.image?.altText ?? collection?.title ?? 'Chariot Archive';
+
+  const images = ['https://picsum.photos/200/300'];
+  images.push(...images);
+  images.push(...images);
+  images.push(...images);
+
   return (
-    <div className="home">
-      {data.isShopLinked ? null : <MockShopNotice />}
-      <FeaturedCollection collection={data.featuredCollection} />
-      <RecommendedProducts products={data.recommendedProducts} />
+    <section className="relative isolate bg-chariot-black h-screen w-screen flex items-center justify-center overflow-hidden">
+      <MarqueeBackground images={images} />
+      <MainHeroImage src={heroImage} alt={heroAlt} />
+    </section>
+  );
+};
+
+interface MarqueeBackgroundProps {
+  images: string[]; // Array of image URLs
+}
+function MarqueeBackground({images}: MarqueeBackgroundProps) {
+  // Split the images into 4 equal parts, and then duplicate their contents
+  const partSize = Math.floor(images.length / 4);
+  const rows = [0, 1, 2, 3].map((i) => {
+    const part = images.slice(i * partSize, (i + 1) * partSize);
+    if (i === 3) {
+      // For the last part, include any remaining images due to rounding
+      part.push(...images.slice(4 * partSize));
+    }
+    return [...part];
+  });
+
+  return (
+    <div className="absolute inset-0 py-2 flex flex-col items-center justify-around gap-2">
+      {rows.map((row, rowIdx) => (
+        <Marquee
+          className='h-full shrink w-full flex flex-row gap-2'
+          key={rowIdx}
+          reverse={rowIdx % 2 === 1} // Alternate direction for each row
+        >
+          {row.map((src, imgIdx) => (
+            <div
+              key={imgIdx}
+              className="shrink-0 h-full overflow-hidden"
+            >
+              <img
+                src={src}
+                alt=""
+                aria-hidden="true"
+                className="h-full object-cover aspect-4/3 blur-sm grayscale"
+              />
+            </div>
+          ))}
+        </Marquee>
+      ))}
     </div>
   );
 }
 
-function FeaturedCollection({
-  collection,
-}: {
-  collection: FeaturedCollectionFragment;
-}) {
-  if (!collection) return null;
-  const image = collection?.image;
-  return (
-    <Link
-      className="featured-collection"
-      to={`/collections/${collection.handle}`}
-    >
-      {image && (
-        <div className="featured-collection-image">
-          <Image
-            data={image}
-            sizes="100vw"
-            alt={image.altText || collection.title}
-          />
-        </div>
-      )}
-      <h1>{collection.title}</h1>
-    </Link>
-  );
+interface MainHeroImageProps {
+  src: string;
+  alt: string;
 }
-
-function RecommendedProducts({
-  products,
-}: {
-  products: Promise<RecommendedProductsQuery | null>;
-}) {
+function MainHeroImage({src, alt}: MainHeroImageProps) {
   return (
-    <section
-      className="recommended-products"
-      aria-labelledby="recommended-products"
-    >
-      <h2 id="recommended-products">Recommended Products</h2>
-      <Suspense fallback={<div>Loading...</div>}>
-        <Await resolve={products}>
-          {(response) => (
-            <div className="recommended-products-grid">
-              {response
-                ? response.products.nodes.map((product) => (
-                    <ProductItem key={product.id} product={product} />
-                  ))
-                : null}
-            </div>
-          )}
-        </Await>
-      </Suspense>
-      <br />
-    </section>
-  );
+    <div className='relative w-[50vw] max-h-[70vh] overflow-x-visible font-mercury text-[6rem]'>
+      <span className='absolute -top-4 -left-40 text-chariot-hero-highlight z-1'>
+        CHARIOT
+      </span>
+      <span className='absolute -top-4 -left-40 text-white z-3 mix-blend-difference'>
+        CHARIOT
+      </span>
+      <span className='absolute -bottom-4 -right-40 text-chariot-hero-highlight z-1'>
+        ARCHIVE
+      </span>
+      <span className='absolute -bottom-4 -right-40 text-white z-3 mix-blend-difference'>
+        ARCHIVE
+      </span>
+      <img
+        src={src}
+        alt={alt}
+        className="w-full object-cover z-2"
+      />
+    </div>
+  )
 }
 
 const FEATURED_COLLECTION_QUERY = `#graphql
@@ -142,35 +130,6 @@ const FEATURED_COLLECTION_QUERY = `#graphql
     collections(first: 1, sortKey: UPDATED_AT, reverse: true) {
       nodes {
         ...FeaturedCollection
-      }
-    }
-  }
-` as const;
-
-const RECOMMENDED_PRODUCTS_QUERY = `#graphql
-  fragment RecommendedProduct on Product {
-    id
-    title
-    handle
-    priceRange {
-      minVariantPrice {
-        amount
-        currencyCode
-      }
-    }
-    featuredImage {
-      id
-      url
-      altText
-      width
-      height
-    }
-  }
-  query RecommendedProducts ($country: CountryCode, $language: LanguageCode)
-    @inContext(country: $country, language: $language) {
-    products(first: 4, sortKey: UPDATED_AT, reverse: true) {
-      nodes {
-        ...RecommendedProduct
       }
     }
   }

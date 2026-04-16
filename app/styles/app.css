@@ -227,13 +227,46 @@ button.reset:hover:not(:has(> *)) {
 */
 .header {
   align-items: center;
-  background: #fff;
+  background: transparent;
   display: flex;
-  height: var(--header-height);
-  padding: 0 1rem;
-  position: sticky;
+  padding: 1.25rem 2.25rem; /* 20px 36px — matches Figma 36px side margins */
+  position: fixed;
   top: 0;
-  z-index: 1;
+  left: 0;
+  right: 0;
+  z-index: 50;
+}
+
+/* Desktop nav: HOME · SHOP · LOOKBOOK · BLOG · ABOUT */
+.header-nav-desktop {
+  display: none;
+  align-items: center;
+  gap: 2.25rem; /* 36px — matches Figma gap between nav items */
+
+  @media (min-width: 45em) {
+    display: flex;
+  }
+}
+
+/* Shared nav link style — Martian Mono, uppercase, white */
+.header-nav-item {
+  font-family: 'Martian Mono', monospace;
+  font-size: 1rem; /* scale down slightly from 24px design for better fit */
+  font-weight: 500;
+  letter-spacing: -0.125em;
+  text-transform: uppercase;
+  color: white;
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity 150ms ease;
+
+  &:hover {
+    opacity: 0.65;
+  }
+
+  &.active {
+    font-weight: 700;
+  }
 }
 
 .header-menu-mobile-toggle {
@@ -248,16 +281,6 @@ button.reset:hover:not(:has(> *)) {
   grid-gap: 1rem;
 }
 
-.header-menu-desktop {
-  display: none;
-  grid-gap: 1rem;
-  @media (min-width: 45em) {
-    display: flex;
-    grid-gap: 1rem;
-    margin-left: 3rem;
-  }
-}
-
 .header-menu-item {
   cursor: pointer;
 }
@@ -265,7 +288,7 @@ button.reset:hover:not(:has(> *)) {
 .header-ctas {
   align-items: center;
   display: flex;
-  grid-gap: 1rem;
+  gap: 1rem;
   margin-left: auto;
 }
 
