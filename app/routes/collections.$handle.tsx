@@ -27,7 +27,7 @@ export async function loader(args: Route.LoaderArgs) {
 async function loadCriticalData({context, params, request}: Route.LoaderArgs) {
   
   // TODO: DELETE DURING FINAL VERSION
-  throw redirect('/collections/all');
+  throw redirect('/shop');
 
   const {handle} = params;
   const {storefront} = context;
