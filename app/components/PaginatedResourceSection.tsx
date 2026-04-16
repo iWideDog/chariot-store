@@ -1,5 +1,6 @@
 import * as React from 'react';
 import {Pagination} from '@shopify/hydrogen';
+import {InfiniteScrollObserver} from './InfiniteScrollObserver';
 
 /**
  * <PaginatedResourceSection> encapsulates the previous and next pagination behaviors throughout your application.
@@ -17,14 +18,14 @@ export function PaginatedResourceSection<NodesType>({
 }) {
   return (
     <Pagination connection={connection}>
-      {({nodes, isLoading, PreviousLink, NextLink}) => {
+      {({nodes, isLoading, PreviousLink, NextLink, nextPageUrl, hasNextPage, state}) => {
         const resourcesMarkup = nodes.map((node, index) =>
           children({node, index}),
         );
 
         return (
           <div>
-            <PreviousLink>
+            {/* <PreviousLink>
               {isLoading ? (
                 'Loading...'
               ) : (
@@ -32,7 +33,7 @@ export function PaginatedResourceSection<NodesType>({
                   <span aria-hidden="true">↑</span> Load previous
                 </span>
               )}
-            </PreviousLink>
+            </PreviousLink> */}
             {resourcesClassName ? (
               <div
                 aria-label={ariaLabel}
@@ -44,15 +45,12 @@ export function PaginatedResourceSection<NodesType>({
             ) : (
               resourcesMarkup
             )}
-            <NextLink>
-              {isLoading ? (
-                'Loading...'
-              ) : (
-                <span>
-                  Load more <span aria-hidden="true">↓</span>
-                </span>
-              )}
-            </NextLink>
+            <InfiniteScrollObserver
+              nextPageUrl={nextPageUrl}
+              hasNextPage={hasNextPage}
+              isLoading={isLoading}
+              state={state}
+            />
           </div>
         );
       }}
