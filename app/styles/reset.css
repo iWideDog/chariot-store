@@ -53,7 +53,7 @@ p {
 }
 
 a {
-  color: #000;
+  color: #e8e8e3;
   text-decoration: none;
 }
 
@@ -79,7 +79,7 @@ body {
 }
 
 body > main {
-  margin: 0 1rem 1rem 1rem;
+  margin: 0;
 }
 
 section {

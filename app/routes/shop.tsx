@@ -1,5 +1,5 @@
-import type {Route} from './+types/collections.all';
-import {useLoaderData} from 'react-router';
+import type {Route} from './+types/shop';
+import {useLoaderData, redirect} from 'react-router';
 import {getPaginationVariables, Image, Money} from '@shopify/hydrogen';
 import {PaginatedResourceSection} from '~/components/PaginatedResourceSection';
 import {ProductItem} from '~/components/ProductItem';
@@ -26,7 +26,7 @@ export async function loader(args: Route.LoaderArgs) {
 async function loadCriticalData({context, request}: Route.LoaderArgs) {
   const {storefront} = context;
   const paginationVariables = getPaginationVariables(request, {
-    pageBy: 8,
+    pageBy: 64,
   });
 
   const [{products}] = await Promise.all([
@@ -54,13 +54,13 @@ export default function Collection() {
     <div className="collection">
       <PaginatedResourceSection<CollectionItemFragment>
         connection={products}
-        resourcesClassName="products-grid"
+        resourcesClassName="grid grid-cols-[repeat(auto-fit,minmax(var(--grid-item-width),1fr))] gap-x-4 gap-y-6 mt-20 mb-2"
       >
         {({node: product, index}) => (
           <ProductItem
             key={product.id}
             product={product}
-            loading={index < 8 ? 'eager' : undefined}
+            loading={index < 8 ? 'eager' : 'lazy'}
           />
         )}
       </PaginatedResourceSection>
@@ -77,6 +77,7 @@ const COLLECTION_ITEM_FRAGMENT = `#graphql
     id
     handle
     title
+    vendor
     featuredImage {
       id
       altText

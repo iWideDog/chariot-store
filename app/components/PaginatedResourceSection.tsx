@@ -18,22 +18,13 @@ export function PaginatedResourceSection<NodesType>({
 }) {
   return (
     <Pagination connection={connection}>
-      {({nodes, isLoading, PreviousLink, NextLink, nextPageUrl, hasNextPage, state}) => {
+      {({nodes, isLoading, nextPageUrl, hasNextPage, state}) => {
         const resourcesMarkup = nodes.map((node, index) =>
           children({node, index}),
         );
 
         return (
           <div>
-            {/* <PreviousLink>
-              {isLoading ? (
-                'Loading...'
-              ) : (
-                <span>
-                  <span aria-hidden="true">↑</span> Load previous
-                </span>
-              )}
-            </PreviousLink> */}
             {resourcesClassName ? (
               <div
                 aria-label={ariaLabel}
@@ -46,8 +37,8 @@ export function PaginatedResourceSection<NodesType>({
               resourcesMarkup
             )}
             <InfiniteScrollObserver
-              nextPageUrl={nextPageUrl}
-              hasNextPage={hasNextPage}
+              pageUrl={nextPageUrl}
+              hasPage={hasNextPage}
               isLoading={isLoading}
               state={state}
             />

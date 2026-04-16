@@ -98,8 +98,7 @@ export default function Product() {
   const {title, descriptionHtml} = product;
 
   return (
-    <div className="product">
-      <ProductImage image={selectedVariant?.image} />
+    <div className="h-screen w-full grid grid-cols-[1fr_1fr] gap-x-8">
       <div className="product-main">
         <h1>{title}</h1>
         <ProductPrice
@@ -107,10 +106,10 @@ export default function Product() {
           compareAtPrice={selectedVariant?.compareAtPrice}
         />
         <br />
-        <ProductForm
+        {/* <ProductForm
           productOptions={productOptions}
           selectedVariant={selectedVariant}
-        />
+        /> */}
         <br />
         <br />
         <p>
@@ -120,6 +119,7 @@ export default function Product() {
         <div dangerouslySetInnerHTML={{__html: descriptionHtml}} />
         <br />
       </div>
+      <ProductImage image={selectedVariant?.image} />
       <Analytics.ProductView
         data={{
           products: [
