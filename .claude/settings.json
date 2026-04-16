@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git stash:*)",
+      "Bash(pnpm run:*)",
+      "Bash(echo \"PID: $!\")",
+      "Read(//private/tmp/**)",
+      "Bash(npx playwright:*)",
+      "Bash(curl -s http://localhost:3001)",
+      "Bash(node -e ':*)",
+      "Bash(python3 -c ' *)",
+      "Bash(grep -o \"className=\\\\`[^]*\\\\`\")"
+    ]
+  }
+}
