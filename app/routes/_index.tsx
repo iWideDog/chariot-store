@@ -29,14 +29,38 @@ const Hero = ({collection}: {collection: FeaturedCollectionFragment}) => {
   const heroAlt =
     collection?.image?.altText ?? collection?.title ?? 'Chariot Archive';
 
-  const images = ['https://picsum.photos/200/300'];
-  images.push(...images);
-  images.push(...images);
-  images.push(...images);
+  // TODO: replace with dynamic product images fetched from Storefront API
+  // const images = ['https://picsum.photos/200/300'];
+  // images.push(...images);
+  // images.push(...images);
+  // images.push(...images);
+
+  const images = [
+    'https://cdn.shopify.com/s/files/1/0671/3534/0770/files/Brigade_SS26_Flat_Lay_0017_Layer_43_716b1544-f792-4cd5-988a-6f9bb8734531.jpg?v=1775171452',
+    'https://cdn.shopify.com/s/files/1/0671/3534/0770/files/Brigade_SS26_Flat_Lay_0021_Layer_40_210dd584-c166-43a3-bc02-5ce958607694.jpg?v=1775171427',
+    'https://cdn.shopify.com/s/files/1/0671/3534/0770/files/BrigadeSS26FlatLay_0009_Layer52.jpg?v=1772555217',
+    'https://cdn.shopify.com/s/files/1/0671/3534/0770/files/BrigadeSS26FlatLay_0040_Layer20.jpg?v=1772555186',
+    'https://cdn.shopify.com/s/files/1/0671/3534/0770/files/BrigadeSS26FlatLay_0038_Layer22.jpg?v=1772555149',
+    'https://cdn.shopify.com/s/files/1/0671/3534/0770/files/BrigadeSS26FlatLay_0026_Layer35.jpg?v=1772555245',
+    'https://cdn.shopify.com/s/files/1/0671/3534/0770/files/BrigadeSS26FlatLay_0024_Layer37.jpg?v=1772555287',
+    'https://cdn.shopify.com/s/files/1/0671/3534/0770/files/Brigade_SS26_Flat_Lay_0024_Green_pants_copy.jpg?v=1772597840',
+    'https://cdn.shopify.com/s/files/1/0671/3534/0770/files/simple_logo_tee.jpg?v=1772590142',
+    'https://cdn.shopify.com/s/files/1/0671/3534/0770/files/ron_tee.jpg?v=1772590142',
+    // 'https://www.brigadeus.com/cdn/shop/files/Brigade_SS26_Product_Shots_0015_Layer_62.jpg?v=1772655614&width=1066',
+    // 'https://www.brigadeus.com/cdn/shop/files/BrigadeSS26TruckerHats_0001_Layer17.jpg?v=1775166217&width=1066',
+    // 'https://www.brigadeus.com/cdn/shop/files/BrigadeSS26TruckerHats_0003_Layer15.jpg?v=1775166269&width=1066',
+    // 'https://www.brigadeus.com/cdn/shop/files/BrigadeSS26TruckerHats_0004_Layer14.jpg?v=1775166300&width=1066',
+    // 'https://www.brigadeus.com/cdn/shop/files/BrigadeSS26FlatLay_0007_Layer54.jpg?v=1772554654&width=1066',
+    // 'https://www.brigadeus.com/cdn/shop/files/BrigadeSS26FlatLay_0013_Layer48.jpg?v=1772554687&width=1066',
+    // 'https://www.brigadeus.com/cdn/shop/files/BrigadeSS26FlatLay_0042_Layer18.jpg?v=1772554728&width=1066',
+    // 'https://www.brigadeus.com/cdn/shop/files/BrigadeSS26FlatLay_0058_Layer2.jpg?v=1772554770&width=1066',
+    // 'https://www.brigadeus.com/cdn/shop/files/BrigadeSS26FlatLay_0055_Layer5.jpg?v=1772554830&width=1066',
+    // 'https://www.brigadeus.com/cdn/shop/files/BrigadeSS26FlatLay_0030_Layer31.jpg?v=1772554888&width=1066',
+  ];
 
   return (
     <section className="relative isolate bg-chariot-black h-screen w-screen flex items-center justify-center overflow-hidden">
-      <MarqueeBackground images={images} />
+      <MarqueeBackground images={[...images, ...images]} />
       <MainHeroImage src={heroImage} alt={heroAlt} />
     </section>
   );
@@ -74,7 +98,7 @@ function MarqueeBackground({images}: MarqueeBackgroundProps) {
                 src={src}
                 alt=""
                 aria-hidden="true"
-                className="h-full object-cover aspect-4/3 blur-sm grayscale"
+                className="h-full object-cover aspect-4/3 blur-xs grayscale"
               />
             </div>
           ))}
